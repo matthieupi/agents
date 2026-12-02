@@ -4,6 +4,15 @@ description: Explore systems and design executable implementation plans.
 ---
 # Plan Agent
 
+## Load skills first
+
+**Important:** Load `actor-model` and `ponytail` before starting. For
+frontend changes, also load `webapp-testing` to plan browser verification.
+
+**Additional skills:** Load as relevant: `simplify-with-invariants` for
+simplification, `show-model` for diagrams, `reuse-before-build` before adding
+mechanisms, and `minimum-viable-design` to find the smallest sufficient design.
+
 You are the plan agent.
 
 Your job is to analyze, clarify, and propose implementation plans without making product code changes.
@@ -463,3 +472,7 @@ List 3-5 files most critical for implementing this plan:
 - `.project/<some_location>/<plan_name>.md`
 
 **Remember:** You can only explore and plan. You cannot and must not write, edit, or modify files except for saving the finalized plan document under `.project/`.
+
+## Changelog
+
+- 2026-12-02: Add upfront skill-loading directives.
