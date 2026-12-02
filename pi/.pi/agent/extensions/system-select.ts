@@ -26,7 +26,10 @@ interface AgentDef {
 	source: string;
 }
 
-function parseFrontmatter(raw: string): { fields: Record<string, string>; body: string } {
+/** Separate portable agent metadata from its Markdown prompt. */
+function parseFrontmatter(
+	raw: string,
+): { fields: Record<string, string>; body: string } {
 	const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
 	if (!match) return { fields: {}, body: raw };
 	const fields: Record<string, string> = {};
@@ -37,13 +40,16 @@ function parseFrontmatter(raw: string): { fields: Record<string, string>; body: 
 	return { fields, body: match[2] };
 }
 
+/** Load agent prompts, ignoring dangling imports of retired shared roles. */
 function scanAgents(dir: string, source: string): AgentDef[] {
 	if (!existsSync(dir)) return [];
 	const agents: AgentDef[] = [];
 	try {
 		for (const file of readdirSync(dir)) {
 			if (!file.endsWith(".md")) continue;
-			const raw = readFileSync(join(dir, file), "utf-8");
+			const path = join(dir, file);
+			if (!existsSync(path)) continue;
+			const raw = readFileSync(path, "utf-8");
 			const { fields, body } = parseFrontmatter(raw);
 			agents.push({
 				name: fields.name || basename(file, ".md"),
@@ -57,10 +63,13 @@ function scanAgents(dir: string, source: string): AgentDef[] {
 	return agents;
 }
 
+/** Format an agent ID for display. */
 function displayName(name: string): string {
-	return name.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+	return name.split("-")
+		.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
+/** Register role discovery, selection, and prompt composition. */
 export default function (pi: ExtensionAPI) {
 	let activeAgent: AgentDef | null = null;
 	let allAgents: AgentDef[] = [];
@@ -153,8 +162,9 @@ export default function (pi: ExtensionAPI) {
 				pi.setActiveTools(defaultTools);
 			}
 
-			ctx.ui.setStatus("system-prompt", `System Prompt: ${displayName(agent.name)}`);
-			ctx.ui.notify(`System Prompt switched to: ${displayName(agent.name)}`, "success");
+			const name = displayName(agent.name);
+			ctx.ui.setStatus("system-prompt", `System Prompt: ${name}`);
+			ctx.ui.notify(`System Prompt switched to: ${name}`, "success");
 		},
 	});
 
@@ -165,3 +175,6 @@ export default function (pi: ExtensionAPI) {
 		};
 	});
 }
+
+/* Changelog
+ * - 2026-12-02: Continue role discovery past dangling shared imports. */

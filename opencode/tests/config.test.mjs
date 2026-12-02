@@ -135,8 +135,9 @@ test('canonical workstation models, permissions and every prompt survive ' +
     assert.equal(Object.hasOwn(published, legacy), false, legacy);
   }
   assert.deepEqual(Object.keys(agents).sort(), [
-    'COO', 'DevOps', 'DevOps Junior', 'Orchestrator', 'SecOps',
-    'build', 'explore', 'plan', 'plan-inline', 'reviewer', 'title', 'worker',
+    'Build Small', 'COO', 'DevOps', 'DevOps Junior', 'Orchestrator', 'SecOps',
+    'build', 'explore', 'plan', 'plan-inline', 'reviewer',
+    'test-runner', 'test-writer', 'title', 'verifier',
   ].sort());
   assert.equal(agents.title.model, 'openai/gpt-5-mini');
   assert.equal(agents.Orchestrator.model, published.model);
@@ -147,15 +148,6 @@ test('canonical workstation models, permissions and every prompt survive ' +
   assert.equal(agents['DevOps Junior'].model, 'openai/gpt-6-sol');
   assert.equal(agents['DevOps Medium'], undefined);
   assert.equal(agents['DevOps Low'], undefined);
-  assert.deepEqual(agents.worker, {
-    system: '{file:./system/worker.md}',
-    model: 'openai/gpt-6-luna',
-    mode: 'subagent',
-    description: 'Executes simple, well-scoped tasks with focused changes ' +
-      'and verification',
-    permissions: [{ action: 'subagent', resource: '*', effect: 'deny' }],
-  });
-  assert.notEqual(agents.worker.hidden, true);
   assert.doesNotMatch(delivered, /gsd/i);
   for (const [name, agent] of Object.entries(agents)) {
     for (const legacy of ['prompt', 'temperature', 'permission']) {
@@ -163,7 +155,8 @@ test('canonical workstation models, permissions and every prompt survive ' +
     }
     if (name === 'title') continue;
     assert.match(agent.system, /^\{file:\.\/system\/[\w-]+\.md\}$/);
-    if (!['Orchestrator', 'worker'].includes(name)) {
+    if (!['Orchestrator', 'test-runner', 'test-writer', 'verifier']
+      .includes(name)) {
       assert.equal(typeof agent.request.body.temperature, 'number');
     }
     for (const rule of agent.permissions ?? []) {
@@ -264,4 +257,5 @@ test('publication leaves credentials, sessions and unrelated discovery ' +
 
 /* Changelog
  * - 2026-11-27: Match the approved Ponytail package pin; document and wrap
- *   publication tests without changing other assertions or behavior. */
+ *   publication tests without changing other assertions or behavior.
+ * - 2026-12-02: Verify the canonical roster without Worker. */

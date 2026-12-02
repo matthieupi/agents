@@ -14,8 +14,8 @@ scripts and the separate opt-in runtime framework are retired.
 The retained `scripts/entrypoint.sh` installs Pi and Pi Web and initializes HOME;
 it is not a native launch/management interface or an agent sandbox. VM deployments
 use Compose above and still consume this helper's package pins.
-Docker lifecycle and wrappers remain independent. Docker and native home initialization share only the system-agent
-import helper in `init.sh`; the checked-in `.pi` extension tree is unchanged.
+Docker lifecycle and wrappers remain independent. Docker and native home
+initialization share only the system-agent import helper in `init.sh`.
 
 ### Chosen UI and verified upstream evidence (2026-09-05)
 
@@ -149,7 +149,7 @@ HOME/TMPDIR. Docker workflows below retain their original lifecycle.
 ## Automatic system-agent import (Docker and native)
 
 Docker `init.sh` (startup and wrapper attach) and native `install`/`initialize-home`
-import the eight shared system prompts into `~/.pi/agent/agents/system-*.md`.
+import the shared system prompts into `~/.pi/agent/agents/system-*.md`.
 Docker targets `/opt/agent/system/*.md`; native targets `$PI_REPO/agent/system/*.md`.
 The existing auto-loaded [`system-select.ts`](.pi/agent/extensions/system-select.ts)
 scans that directory nonrecursively, parses `name`/`description`, and reads the
@@ -169,8 +169,10 @@ does not configure a team, chain, or expert, and their combined prompt behavior 
 not runtime-validated here. `/sub` does not resolve these files by role name.
 No extension/preset definitions, tool defaults, or aliases were changed.
 
-Names are `system-build`, `system-coo`, `system-devops`, `system-explore`, `system-plan`,
-`system-plan-inline`, `system-reviewer`, and `system-secops`.
+Names are `system-build`, `system-build-small`, `system-coo`, `system-devops`,
+`system-explore`, `system-orchestrator`, `system-plan`, `system-plan-inline`,
+`system-reviewer`, `system-secops`, `system-test-runner`, `system-test-writer`,
+and `system-verifier`.
 Existing instructions requesting unprefixed roles are not
 automatically mapped. The two-field metadata introduces no model/tools/permissions;
 role rules are prompt instructions, not a security boundary.
@@ -183,6 +185,7 @@ fatal. Only the literal legacy `agents -> shared root` link (or the native expli
 provided previous checkout root) is unlinked and replaced with a real directory;
 its source data is untouched. Existing individual links to a previous checkout
 require explicit reconciliation. Stale imports are never removed automatically.
+`/system` skips dangling links left by retired shared roles.
 No recursive shared-root import is performed by this helper.
 
 ### Method Signature Surface
@@ -494,3 +497,7 @@ Permission issue on workspace:
 ```bash
 sudo chown -R 1000:1000 workspace/
 ```
+
+## Changelog
+
+- 2026-12-02: List the current shared roles and document stale link handling.

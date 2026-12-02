@@ -61,11 +61,9 @@ conflicts are preserved and fail rather than being overwritten.
 > The two-field `name`/`description` frontmatter is portable metadata, not
 > model/tool permissions.
 
-Use the exact names (`system-build`, `system-coo`, `system-devops`, `system-explore`,
-`system-plan`, `system-plan-inline`, `system-reviewer`, `system-secops`,
-`system-worker`, `system-test-writer`, `system-test-runner`, `system-verifier`);
-no aliases to unprefixed names or new delegation framework are supplied. See
+Use the exact imported names listed in
 [Pi's consumer matrix](pi/README.md#automatic-system-agent-import-docker-and-native).
+No aliases to unprefixed names or new delegation framework are supplied.
 
 OpenCode registers `test-writer` (GPT-6.1 Sol), `test-runner` (GPT-6 Luna), and
 `verifier` (GPT-6.1 Sol) as hidden subagent-only profiles. For substantive work,
@@ -120,3 +118,7 @@ or deployed-host acceptance.
 > Pi installer/init tests exercise fixtures, not live containers. Retained wrapper
 > coverage lives in `tests/test_workstation.py`. No image build, deployment or
 > deployed-state cleanup is implied; the full test graph is not claimed clean.
+
+## Changelog
+
+- 2026-12-02: Refer to Pi's roster for the current shared system prompt names.

@@ -138,30 +138,41 @@ class DockerV2Tests(unittest.TestCase):
         self.assertIn("mount the complete agent tree", result.stderr)
 
     def test_canonical_config_native_roster_models_permissions_and_title_loading(self):
+        """Verify the shipped agent roster, prompt links and title settings."""
+        # 0. Check the canonical roster and provider defaults.
         config = ROOT / ".opencode/config"
         values = json.loads((config / "opencode.json").read_text())
-        expected = {"Orchestrator", "explore", "reviewer", "COO", "DevOps", "DevOps Junior",
-                    "SecOps", "plan", "build", "plan-inline", "title", "worker"}
+        expected = {
+            "Build Small", "COO", "DevOps", "DevOps Junior", "Orchestrator",
+            "SecOps", "build", "explore", "plan", "plan-inline", "reviewer",
+            "test-runner", "test-writer", "title", "verifier",
+        }
         self.assertEqual(set(values["agents"]), expected)
         self.assertEqual(values["model"], "openai/gpt-6-astra")
         self.assertEqual(values["agents"]["DevOps"]["mode"], "all")
-        self.assertEqual(values["agents"]["DevOps Junior"]["model"], "openai/gpt-6-sol")
+        self.assertEqual(
+            values["agents"]["DevOps Junior"]["model"], "openai/gpt-6-sol"
+        )
         self.assertEqual(values["agents"]["title"]["model"], "openai/gpt-5-mini")
-        worker = values["agents"]["worker"]
-        self.assertEqual(worker["model"], "openai/gpt-6-luna")
-        self.assertEqual(worker["mode"], "subagent")
-        self.assertFalse(worker.get("hidden", False))
-        self.assertEqual(worker["system"], "{file:./system/worker.md}")
-        self.assertEqual(worker["permissions"], [{"action": "subagent", "resource": "*", "effect": "deny"}])
         self.assertEqual(values["compaction"], {"auto": False, "buffer": 50000})
-        self.assertEqual(values["permissions"], [{"action": "*", "resource": "*", "effect": "allow"}])
-        self.assertEqual(values["providers"]["openai"]["models"]["gpt-6-astra"]["limit"]["input"], 320000)
-        self.assertEqual(values["providers"]["ollama"]["package"], "@opencode/ai/providers/openai-compatible")
-        self.assertEqual(values["providers"]["ollama"]["settings"], {"baseURL": "{env:OLLAMA_HOST}/v1"})
+        self.assertEqual(
+            values["permissions"],
+            [{"action": "*", "resource": "*", "effect": "allow"}],
+        )
+        models = values["providers"]["openai"]["models"]
+        self.assertEqual(models["gpt-6-astra"]["limit"]["input"], 320000)
+        ollama = values["providers"]["ollama"]
+        self.assertEqual(
+            ollama["package"], "@opencode/ai/providers/openai-compatible"
+        )
+        self.assertEqual(ollama["settings"], {"baseURL": "{env:OLLAMA_HOST}/v1"})
+        # 1. Resolve prompts and verify title configuration.
         for name, definition in values["agents"].items():
             if name == "title":
                 continue
-            relative = definition["system"].removeprefix("{file:./").removesuffix("}")
+            relative = (
+                definition["system"].removeprefix("{file:./").removesuffix("}")
+            )
             self.assertTrue((ROOT.parent / "agent" / relative).is_file(), name)
             self.assertNotIn("prompt", definition)
             self.assertNotIn("permission", definition)
@@ -538,3 +549,6 @@ print(capture.read_text())
 
 if __name__ == "__main__":
     unittest.main()
+
+# Changelog
+# - 2026-12-02: Verify the canonical roster without Worker.
