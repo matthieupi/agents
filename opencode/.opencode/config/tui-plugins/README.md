@@ -13,9 +13,10 @@ cli.json: plugins ["./tui-plugins/session-title"]
 
 The directory entrypoint is required by the native TUI loader. Do not register
 the `.mjs` file directly. This remains a display-only plugin. Native V2 owns title
-generation through its built-in `title` agent (`openai/gpt-5-mini`) and the server
-host owns persistence. The custom `../plugins/first-prompt-title.js` generator is
-retired, not this prompt footer; its `OPENCODE_TITLE_*` overrides no longer apply.
+generation through the built-in `title` agent configured in
+[`opencode.json`](../opencode.json). The server persists the title. The custom
+`../plugins/first-prompt-title.js` generator is retired, not this prompt footer;
+its `OPENCODE_TITLE_*` overrides no longer apply.
 
 ## Behavior
 
@@ -62,3 +63,7 @@ plugin discovery/loader, prompt footer, and CLI config migration code at
 
 Mock tests and import/setup smoke do not establish live rendering, contrast,
 Solid scheduling, or supported-engine acceptance for every host version.
+
+## Changelog
+
+- 2026-12-04: Refer to the native title-agent configuration for model selection.

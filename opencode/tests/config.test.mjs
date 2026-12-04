@@ -139,7 +139,7 @@ test('canonical workstation models, permissions and every prompt survive ' +
     'build', 'explore', 'plan', 'plan-inline', 'reviewer',
     'test-runner', 'test-writer', 'title', 'verifier',
   ].sort());
-  assert.equal(agents.title.model, 'openai/gpt-5-mini');
+  assert.equal(agents.title.model, 'openai/gpt-6-luna');
   assert.equal(agents.Orchestrator.model, published.model);
   assert.equal(agents.DevOps.model, published.model);
   assert.equal(agents.DevOps.mode, 'all');
@@ -258,4 +258,5 @@ test('publication leaves credentials, sessions and unrelated discovery ' +
 /* Changelog
  * - 2026-11-27: Match the approved Ponytail package pin; document and wrap
  *   publication tests without changing other assertions or behavior.
- * - 2026-12-02: Verify the canonical roster without Worker. */
+ * - 2026-12-02: Verify the canonical roster without Worker.
+ * - 2026-12-04: Verify publication retains GPT-6 Luna for session titles. */

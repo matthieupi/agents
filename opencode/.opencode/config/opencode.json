@@ -7,7 +7,7 @@
   "plugins": ["@dietrichgebert/ponytail@5.3.3"],
   "experimental": { "subagent_depth": 2 },
   "agents": {
-    "title": { "model": "openai/gpt-5-mini" },
+    "title": { "model": "openai/gpt-6-luna" },
     "Orchestrator": {
       "system": "{file:./system/orchestrator.md}",
       "model": "openai/gpt-6-astra",

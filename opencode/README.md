@@ -278,7 +278,7 @@ Provision least-privilege remote accounts and verified SSH known_hosts separatel
 
 - Canonical `.opencode/config/opencode.json` uses native V2 `agents`, `providers`,
   ordered `permissions`, `system` references and `request` settings. Default model
-  is `openai/gpt-6-astra`; native `title` agent uses `openai/gpt-5-mini`.
+  is `openai/gpt-6-astra`; native `title` agent uses `openai/gpt-6-luna`.
   `DevOps` is selectable/callable (`mode: "all"`); `DevOps Junior` is hidden.
 - Automatic compaction is disabled: `{auto: false, buffer: 50000}`. The buffer is
   not an enabled token trigger or a verified long-session request-size fix.
@@ -287,7 +287,7 @@ Provision least-privilege remote accounts and verified SSH known_hosts separatel
   including write-capable ones; native permissions/depth checks still apply.
   Prefer completion notifications and dependency-driven work over polling/barriers.
 - Native V2 owns title generation and persistence through its built-in `title`
-  agent (`openai/gpt-5-mini`). The custom `plugins/first-prompt-title.js` generator
+  agent. The custom `plugins/first-prompt-title.js` generator
   is retired; its `OPENCODE_TITLE_*` overrides and first-prompt fallback no longer
   apply. This does not retire the display-only prompt footer below.
 - `cli.json` selects theme `opencode` and `./tui-plugins/session-title`. Its shim
@@ -356,3 +356,4 @@ old-session recovery require separate acceptance. No deployment acceptance is cl
 ## Changelog
 
 - 2026-12-02: Retire the Worker subagent from the default roster.
+- 2026-12-04: Use GPT-6 Luna for native session titles.

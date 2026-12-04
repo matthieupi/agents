@@ -153,7 +153,9 @@ class DockerV2Tests(unittest.TestCase):
         self.assertEqual(
             values["agents"]["DevOps Junior"]["model"], "openai/gpt-6-sol"
         )
-        self.assertEqual(values["agents"]["title"]["model"], "openai/gpt-5-mini")
+        self.assertEqual(
+            values["agents"]["title"]["model"], "openai/gpt-6-luna"
+        )
         self.assertEqual(values["compaction"], {"auto": False, "buffer": 50000})
         self.assertEqual(
             values["permissions"],
@@ -449,7 +451,11 @@ elif args[0] == "port": print("127.0.0.1:7777")
         self.assertEqual(public["providers"]["ollama"]["package"], "@opencode/ai/providers/openai-compatible")
         self.assertEqual(public["providers"]["openai"]["models"]["gpt-6-astra"]["limit"]["input"], 320000)
         self.assertEqual(public["compaction"], original["compaction"])
-        self.assertEqual(public["agents"]["title"]["model"], {"providerID": "openai", "model": "gpt-5-mini"})
+        provider, model = original["agents"]["title"]["model"].split("/", 1)
+        self.assertEqual(
+            public["agents"]["title"]["model"],
+            {"providerID": provider, "model": model},
+        )
         self.assertEqual(public["permissions"], [{"action": "*", "resource": "*", "effect": "allow"}])
         self.assertIn({"action": "subagent", "resource": "*", "effect": "allow"}, public["agents"]["Orchestrator"]["permissions"])
         self.assertIn({"action": "shell", "resource": "*", "effect": "allow"}, public["agents"]["Orchestrator"]["permissions"])
@@ -552,3 +558,4 @@ if __name__ == "__main__":
 
 # Changelog
 # - 2026-12-02: Verify the canonical roster without Worker.
+# - 2026-12-04: Check the native title model in source and published config.
