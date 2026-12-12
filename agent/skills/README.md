@@ -73,6 +73,8 @@ Grouping by folder is purely for organization.
 - `distill`
 - `improve-codebase-architecture`
 - `interface-design`
+- [module-creator](architecture/module-creator/SKILL.md): create Collagen
+  modules or extract existing subsystems while preserving behavior.
 - `refactor-plan`
 - [sdd-skill](architecture/sdd-skill/SKILL.md): schema-first models and derived
   API, UI, and tool contracts without duplicated definitions.
@@ -116,6 +118,7 @@ underlying skill behavior while making the repository easier to navigate.
 
 ## Changelog
 
+- 2026-12-12: Index module-creator under architecture.
 - 2026-12-12: Remove retired skills and use an active development example.
 - 2026-12-12: Rename `de-slop` to `deslop` without an alias. Update external
   invocations to use `deslop`. Index the frontend design guides.
