@@ -1,73 +1,92 @@
 ---
 name: webapp-loop
 description: >-
-  Run a bounded UI improvement loop on a specified component, page or user flow.
+  Iteratively improve the visual design of an existing web component, page
+  or flow using browser captures, measured critique and before/after review.
+  Use for visual polish loops or an explicitly requested design elevation,
+  not routine browser tests, single prescribed edits or greenfield designs.
 ---
 
 # Webapp loop
 
+Keep the best demonstrated version, not the last edit. The coordinator
+owns the brief, evidence, round count, comparison key and acceptance decision.
+Reviewers inspect actual images; builders change only the authorized slice.
 
-Use fresh Build, Reviewer, Plan-inline and Build subagents each iteration for
-quick Playwright captures, criteria 0–10 ratings, proposals, a short inline plan,
-implementation and verification. Default to a few base screenshots and up to five
-interactions. Builds on @webapp-testing and @simplification-flow. This does not
-authorize unrelated redesign or deployment.
+## 1. Set the brief once
 
-## Inputs and authority
+Infer the audience, task, product type, lead and supporting elements, design
+ambition and protected constraints from the request and product. Ask only for
+material blockers. Use [visual quality](references/visual-quality.md) to name
+a benchmark and state the intended visual relationships.
 
-- **Target:** component, page or user flow; ask only for information that
-  materially blocks work.
-- **Iterations:** a positive integer, the maximum number of improvement rounds.
-  Baseline capture is not a separate improvement round. Never reset the counter.
-- **Optional:** focus areas, viewports, reference design and synthetic test data.
-  Preserve the established brand, product intent and project constraints.
+- **Refine** by default: preserve identity, structure and familiar patterns.
+- **Elevate** only when explicitly requested: challenge the layout and visual
+  language within the brief. Neither mode permits unrelated changes.
+- Honor the requested positive round cap; default to two. Baseline is free.
+  Count every attempted round, including rejections. Never reset the counter.
+  For critique-only requests stop after diagnosis without edits.
 
-Respect existing approval requirements for consequential changes; do not add a
-confirmation ceremony at every stage of an already authorized, in-scope round.
+Freeze the [scorecard](references/scoring-and-calibration.md), required
+[quality gates](references/quality-gates.md) and capture set. The scorecard
+links each dimension to its guide. Use those anchors, not a generic rating.
+Follow project permissions and approvals. Never operate on real customer data
+or perform consequential actions without explicit authorization.
 
-## Referenced skills and frozen criteria
+## 2. Establish the incumbent
 
-Load these to help the different subagent achieve their goals
+Use a capture-only `build` session with `webapp-testing` and the
+[measurement protocol](references/measurement-protocol.md). Record the served
+revision, screenshots, targeted measurements and baseline gate evidence.
+Inspect the images. If the target cannot be rendered or inspected, report
+the gap; do not substitute source inspection for a visual result.
 
-- [webapp-testing](../../anthropic/webapp-testing/SKILL.md): Playwright, browser
-  interaction, screenshots and verification mechanics.
-- [frontend-design](../frontend-design/SKILL.md): intentional design
-  within the existing brief; do not invent a new brand for a component adjustment.
-- [simplification-flow](../../architecture/simplification/simplification-flow/SKILL.md):
-  smallest sufficient changes with retained guarantees. The exact ID is
-  `simplification-flow`, not `simplify-flow`.
-- [Frozen review criteria](references/review-criteria.md): authoritative dimensions,
-  0–10 anchors, evidence requirements, critical failures and research sources.
+## 3. Run bounded rounds
 
-## Fresh-agent pipeline
+Use fresh sessions for each role when available. Pass the exact skill and
+reference paths, brief and relevant evidence to each. Do not recursively
+launch the loop. If delegation is unavailable, separate the passes yourself
+and disclose the lack of independence.
 
-For **every iteration**, start fresh role sessions in this order.
+1. **Diagnose — `reviewer`, read only.** Inspect the incumbent at three scales.
+   Return the visual profile, strongest quality to preserve and up to three
+   ranked defects. For each: location, observation, likely cause, correction
+   and predicted visible outcome. Prioritize task impact and recurrence over
+   easy numerical gains. No meaningful defect is a valid stopping point.
+2. **Select — `plan-inline`, read only.** Check source and existing design
+   primitives. Choose one coherent intervention with the best expected visible
+   gain for its risk. State files, signature changes if any, prediction,
+   protected outcome and checks inline. Use `frontend-design` within the brief.
+   Skip speculative polish. Respect approval boundaries before implementation.
+3. **Improve — new `build`.** Follow the preparation and isolation rules in
+   [comparison](references/comparison-protocol.md) before editing. Apply only
+   the selected change. Use `webapp-testing` to replay the frozen states,
+   verify the served candidate and record gate results. Keep both sets.
+4. **Compare — fresh `reviewer`, read only.** Use the comparison protocol's
+   restricted evidence packet instead of the implementation handoff. Get an
+   independent A/B verdict before revealing chronology.
+5. **Decide — coordinator.** Apply the comparison rules. Promote the winner
+   or have the builder restore and verify the incumbent. Record the decision
+   and remaining budget. Stop on a blocker, unresolved evidence, exhausted
+   budget or no distinct worthwhile hypothesis. Never repeat a rejected idea
+   without new evidence.
 
-| Stage | Fresh agent | Required skills and output |
-| --- | --- | --- |
-| 1. Capture | `build` | `webapp-testing`; quick base screenshot plus up to five interactions, no product edits |
-| 2. Critique | `reviewer` | Frozen criteria, `simplification-flow`, relevant design guidance; scores, findings and proposals |
-| 3. Select | `plan-inline` | `frontend-design`, `simplification-flow`; worthwhile subset and a quick inline plan |
-| 4. Improve | A different `build` session | `frontend-design`, `simplification-flow`, `webapp-testing`; implement selected work, capture and verify |
+## 4. Report the retained result
 
-Loading a skill never expands their read-only role permissions.
+Lead with the visible difference or why the original won. Include:
 
-## Improve UI round
+```text
+Target / mode / benchmark / rounds used and stop reason
+Original → retained: matched screenshot paths and served revisions
+Dimension | weight | original → retained | evidence or gap
+Visual total or coverage | gate results and outstanding issues
+Round | prediction | A/B verdict and independence | decision and reason
+Files changed | checks performed | unresolved risks
+```
 
-1. **Capture the actual target.** Take base screenshots and up to five chosen
-   interactions; stop as soon as the small evidence set is ready.
-2. **Review and propose.** The Reviewer opens the actual images and inspects the
-   UI/UX and style/design/layout. Rate applicable dimensions from 0 to 10, with 10
-   better.
-3. **Propose a list of improvements.**
-4. **Assess and select.** Plan-inline checks evidence and relevant source, then
-   weighs impact, effort, risk, scope and fit to the brief. Reject
-   unnecessary machinery. Return the selected changes, precise source
-   targets, short implementation steps and acceptance checks inline, not a plan
-   file. Include a Method Signature Surface, or state that no signatures change.
-   An empty worthwhile subset is a valid early-convergence result.
-5. **Implement and verify.** The implementation Build changes only the selected,
-   authorized slice.
-   Keep source, generated artifact, served revision and visible result distinct.
+Separate measured changes from reviewer impressions. Never present a rejected
+candidate's score as the delivered result.
 
-Be careful for permanent action on live servers.
+## Changelog
+
+- 2026-12-12: Introduce bounded visual optimization with matched comparisons.
