@@ -25,7 +25,8 @@ Offer the user a structured workflow for co-authoring the document. Explain the 
 
 Explain that this approach helps ensure the doc works well when others read it (including when they paste it into an AI assistant). Ask if they want to try this workflow or prefer to work freeform.
 
-If user declines, work freeform. If user accepts, proceed to Stage 1.
+> [!IMPORTANT]
+> If user declines, work freeform. If user accepts, proceed to Stage 1.
 
 ## Stage 1: Context Gathering
 

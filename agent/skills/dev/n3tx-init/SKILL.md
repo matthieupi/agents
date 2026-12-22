@@ -32,9 +32,10 @@ active harness's permissions and governing instructions throughout.
    Ask for clarification when the target remains ambiguous rather than selecting
    an arbitrary checkout.
 
-If N3TX is missing or inaccessible, report what was checked and ask for its
-location or access. Do not fetch it, silently substitute a different version,
-or claim that orientation is complete.
+> [!WARNING]
+> If N3TX is missing or inaccessible, report what was checked and ask for its
+> location or access. Do not fetch it, silently substitute a different version,
+> or claim that orientation is complete.
 
 ## 2. 📖 Read the foundational guidance
 

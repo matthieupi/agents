@@ -11,8 +11,9 @@ old behavior**.
 
 **Test failure / cluster:** $ARGUMENTS
 
-This command is inspired by `/bugfix`, but it is different in one crucial way:
-a failing test is not automatically proof that production code is wrong.
+> [!WARNING]
+> This command is inspired by `/bugfix`, but it is different in one crucial way:
+> a failing test is not automatically proof that production code is wrong.
 
 Every failing test or cluster must first be classified as one of:
 

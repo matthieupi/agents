@@ -205,7 +205,8 @@ Present the task breakdown to the user:
 >
 > Mode: **execute** / **dry run (JSONL only)**
 
-If `execute:no`, stop here.
+> [!IMPORTANT]
+> If `execute:no`, stop here.
 
 If `execute:yes`, ask for confirmation before proceeding:
 

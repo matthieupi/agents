@@ -10,9 +10,10 @@ description: >-
 
 # Reuse before build
 
-Own the question: **does this need a new mechanism at all?**
-This is a focused capability comparison, not a framework rewrite or installation
-request. A justified small custom implementation is a valid outcome.
+> [!NOTE]
+> Own the question: **does this need a new mechanism at all?**
+> This is a focused capability comparison, not a framework rewrite or installation
+> request. A justified small custom implementation is a valid outcome.
 
 ## Inputs and boundaries
 

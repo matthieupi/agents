@@ -143,7 +143,7 @@ class DockerV2Tests(unittest.TestCase):
         config = ROOT / ".opencode/config"
         values = json.loads((config / "opencode.json").read_text())
         expected = {
-            "Build Small", "COO", "DevOps", "DevOps Junior", "Orchestrator",
+            "COO", "DevOps", "DevOps Junior", "Orchestrator",
             "SecOps", "build", "explore", "plan", "plan-inline", "reviewer",
             "test-runner", "test-writer", "title", "verifier",
         }
@@ -559,3 +559,4 @@ if __name__ == "__main__":
 # Changelog
 # - 2026-12-02: Verify the canonical roster without Worker.
 # - 2026-12-04: Check the native title model in source and published config.
+# - 2026-12-22: Expect only the full Build role.

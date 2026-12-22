@@ -33,10 +33,11 @@ When an actor receives a message, it can perform a combination of three basic ac
 
 ## Apply as the foundation
 
-Always plan, build, and review through the Actor Model, not only messaging code.
-Keep domain state, invariants, and behavior with their actor; compose systems
-through explicit addressed operations rather than shared mutable state or a
-parallel service/command architecture. Reuse the project's actor primitives.
+> [!IMPORTANT]
+> Always plan, build, and review through the Actor Model, not only messaging code.
+> Keep domain state, invariants, and behavior with their actor; compose systems
+> through explicit addressed operations rather than shared mutable state or a
+> parallel service/command architecture. Reuse the project's actor primitives.
 
 The introduction combines actor principles with common mailbox and supervision
 conventions. Sequential handling protects actor-local state, not cross-actor
@@ -44,12 +45,40 @@ workflows or shared storage. Supervision requires runtime support; restarting
 cannot undo completed effects. Handle expected domain errors explicitly and
 preserve diagnostics, cleanup, and uncertain outcomes when unexpected work fails.
 
+## One behavior, one owner
+
+The Actor Model is mandatory. Before designing, trace the closest working
+case from input through the receiving actor to the observable result. Find
+where state lives, who may change it and which guarantees already exist.
+Start with that owner, not a new service later wrapped in an actor.
+
+Look across consumers, not just the latest feature. When several mechanisms
+implement the same rule or lifecycle, converge on one coherent abstraction
+at the common owner. Move in-scope callers onto it and retire superseded
+paths. A facade over parallel implementations is not consolidation. If the
+change exceeds scope, identify the shared fix rather than adding a variant.
+
+Share the invariant, not every detail. Keep distinct authorization, recovery
+and retention rules with their owners. Add state only when existing state
+cannot supply or derive it. Justify a new abstraction with a concrete gap,
+not hypothetical reuse.
+
+Treat a challenge to necessity or ownership as evidence that the working
+model may be wrong. Reconstruct the requirement without the proposed code.
+Trace the user's alternative, revise the assumption and carry that correction
+through dependent decisions. Do not just rename, wrap or relocate the design.
+
 ## N3TX implementation
 
 - First use [n3tx-init](../../dev/n3tx-init/SKILL.md) to locate the consumed version;
   read its `docs/ACTORS.md` and `packages/n3tx-actors/docs/actor-model.md`.
 - Use the project's actor base or native `ActorModel` for domain models and
-  `Actor` for non-model actors; reuse `TX` and `Matrix` for message dispatch.
+  `Actor` for non-model actors.
+- Keep Python application behavior in actor methods, not free functions or
+  actorless services. Only pure, domain-neutral helpers belong in `utils.py`;
+  even a pure business rule belongs to its actor.
+- Address other actors through `Matrix`/`TX`. Never import another actor to
+  call its methods directly. Keep JavaScript behavior in its owning component.
 - Keep fields, validation, access rules, and exposed methods authoritative;
   actor registration, storage registration, and HTTP routing are separate choices.
 - Reuse native CRUD for ordinary edits and `@expose_route` for domain operations;
@@ -58,3 +87,8 @@ preserve diagnostics, cleanup, and uncertain outcomes when unexpected work fails
   raw internal TX does not inherit HTTP guards or list-policy filtering.
 - Do not infer serialized handlers, supervision, transactions, or durable delivery
   from actor names; verify required guarantees and surface implementation gaps.
+
+## Changelog
+
+- 2026-12-22: Clarify N3TX behavior ownership and cross-actor dispatch.
+- 2026-12-22: Require common ownership and design resets after steering.

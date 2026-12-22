@@ -15,9 +15,10 @@ this entrypoint owns only sequencing, handoff and the final combined result.
 
 ## Scope
 
-Use the current task and its existing authorization. A request for analysis or a
-design does not become permission to implement by entering the final stage.
-Project safety, approval, tool permissions and verification ownership still apply.
+> [!IMPORTANT]
+> Use the current task and its existing authorization. A request for analysis or a
+> design does not become permission to implement by entering the final stage.
+> Project safety, approval, tool permissions and verification ownership still apply.
 
 ## Load and compose
 

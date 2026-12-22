@@ -91,7 +91,8 @@ Algorithmic expression: Randomized circle packing or Voronoi tessellation. Start
 
 ## DEDUCING THE CONCEPTUAL SEED
 
-**CRITICAL STEP**: Before implementing the algorithm, identify the subtle conceptual thread from the original request.
+> [!IMPORTANT]
+> **CRITICAL STEP**: Before implementing the algorithm, identify the subtle conceptual thread from the original request.
 
 **THE ESSENTIAL PRINCIPLE**:
 The concept is a **subtle, niche reference embedded within the algorithm itself** - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful generative composition. The algorithmic philosophy provides the computational language. The deduced concept provides the soul - the quiet conceptual DNA woven invisibly into parameters, behaviors, and emergence patterns.

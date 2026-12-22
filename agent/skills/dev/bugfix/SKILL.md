@@ -139,7 +139,8 @@ The user may:
 - **Redirect** → adjust your approach based on their feedback, re-propose
 - **Reject** → return to Phase 3 with a different theory
 
-Do **not** proceed to Phase 5 without explicit user approval.
+> [!IMPORTANT]
+> Do **not** proceed to Phase 5 without explicit user approval.
 
 ---
 

@@ -58,3 +58,14 @@ Use runtime schemas, NTT, native forms/widgets, and named schema extensions;
 do not build parallel API, permission, or browser-state frameworks.
 Review stored-data compatibility explicitly; schema-first is not migration
 approval, atomicity, or proof that every transport enforces the same policy.
+
+> [!TIP]
+> Build sophisticated, polished interfaces through simple native composition.
+> Let the model supply field constraints and presentation hints. Compose native
+> widgets in components that own JavaScript interactions, layout, and focus.
+> Check responsive layouts and loading, empty, and error states before adding
+> custom controls. Extend only where a native widget cannot meet the need.
+
+## Changelog
+
+- 2026-12-22: Connect N3TX schema-driven UI composition to interaction quality.

@@ -113,17 +113,10 @@
       "mode": "all",
       "description": "Implements code changes with stepwise verification"
     },
-    "Build Small": {
-      "system": "{file:./system/build-small.md}",
-      "request": { "body": { "temperature": 0.3 } },
-      "mode": "all",
-      "description": "Build agent with the condensed instructions"
-    },
     "test-writer": {
       "system": "{file:./system/test-writer.md}",
       "model": "openai/gpt-6.1-sol",
       "mode": "subagent",
-      "hidden": true,
       "description": "Write focused tests for caller-defined behavior",
       "permissions": [
         { "action": "subagent", "resource": "*", "effect": "deny" }
@@ -133,7 +126,6 @@
       "system": "{file:./system/test-runner.md}",
       "model": "openai/gpt-6-luna",
       "mode": "subagent",
-      "hidden": true,
       "description": "Run caller-specified tests and report exact evidence",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -145,7 +137,6 @@
       "system": "{file:./system/verifier.md}",
       "model": "openai/gpt-6.1-sol",
       "mode": "subagent",
-      "hidden": true,
       "description": "Perform bounded one-off live validation with evidence",
       "permissions": [
         { "action": "subagent", "resource": "*", "effect": "deny" }

@@ -135,7 +135,7 @@ test('canonical workstation models, permissions and every prompt survive ' +
     assert.equal(Object.hasOwn(published, legacy), false, legacy);
   }
   assert.deepEqual(Object.keys(agents).sort(), [
-    'Build Small', 'COO', 'DevOps', 'DevOps Junior', 'Orchestrator', 'SecOps',
+    'COO', 'DevOps', 'DevOps Junior', 'Orchestrator', 'SecOps',
     'build', 'explore', 'plan', 'plan-inline', 'reviewer',
     'test-runner', 'test-writer', 'title', 'verifier',
   ].sort());
@@ -259,4 +259,5 @@ test('publication leaves credentials, sessions and unrelated discovery ' +
  * - 2026-11-27: Match the approved Ponytail package pin; document and wrap
  *   publication tests without changing other assertions or behavior.
  * - 2026-12-02: Verify the canonical roster without Worker.
- * - 2026-12-04: Verify publication retains GPT-6 Luna for session titles. */
+ * - 2026-12-04: Verify publication retains GPT-6 Luna for session titles.
+ * - 2026-12-22: Expect only the full Build role. */

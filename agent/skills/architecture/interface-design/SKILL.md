@@ -5,7 +5,8 @@ description: Generate multiple radically different architecture designs for a mo
 
 # Design an Interface
 
-Based on "Design It Twice" from "A Philosophy of Software Design": your first idea is unlikely to be the best. Generate multiple radically different designs, then compare.
+> [!TIP]
+> Based on "Design It Twice" from "A Philosophy of Software Design": your first idea is unlikely to be the best. Generate multiple radically different designs, then compare.
 
 ## Workflow
 

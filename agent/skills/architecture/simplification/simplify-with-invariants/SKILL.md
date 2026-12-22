@@ -10,10 +10,11 @@ description: >-
 
 # Simplify with invariants
 
-Own the question: **what can disappear without losing a required guarantee?**
-Use this for a focused subtraction plan or authorized implementation. A design
-request remains analysis-only; the skill does not grant permission to edit,
-deploy, discard data or change unrelated work.
+> [!IMPORTANT]
+> Own the question: **what can disappear without losing a required guarantee?**
+> Use this for a focused subtraction plan or authorized implementation. A design
+> request remains analysis-only; the skill does not grant permission to edit,
+> deploy, discard data or change unrelated work.
 
 ## Workflow
 

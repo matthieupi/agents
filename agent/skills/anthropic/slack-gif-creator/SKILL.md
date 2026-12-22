@@ -85,7 +85,8 @@ draw.line([(x1, y1), (x2, y2)], fill=(r, g, b), width=5)
 draw.rectangle([x1, y1, x2, y2], fill=(r, g, b), outline=(r, g, b), width=3)
 ```
 
-**Don't use:** Emoji fonts (unreliable across platforms) or assume pre-packaged graphics exist in this skill.
+> [!WARNING]
+> **Don't use:** Emoji fonts (unreliable across platforms) or assume pre-packaged graphics exist in this skill.
 
 ### Making Graphics Look Good
 

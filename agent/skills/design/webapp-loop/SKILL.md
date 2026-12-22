@@ -3,8 +3,9 @@ name: webapp-loop
 description: >-
   Iteratively improve the visual design of an existing web component, page
   or flow using browser captures, measured critique and before/after review.
-  Use for visual polish loops or an explicitly requested design elevation,
-  not routine browser tests, single prescribed edits or greenfield designs.
+  Use for visual polish loops and design elevation. Default to Elevate,
+  or use Refine when the user requests it or asks to preserve the design.
+  Exclude routine browser tests, single prescribed edits and greenfield designs.
 ---
 
 # Webapp loop
@@ -20,9 +21,11 @@ ambition and protected constraints from the request and product. Ask only for
 material blockers. Use [visual quality](references/visual-quality.md) to name
 a benchmark and state the intended visual relationships.
 
-- **Refine** by default: preserve identity, structure and familiar patterns.
-- **Elevate** only when explicitly requested: challenge the layout and visual
-  language within the brief. Neither mode permits unrelated changes.
+- **Elevate** by default: challenge the layout and visual language within
+  the brief and its explicit constraints.
+- **Refine** when requested or when the brief explicitly calls for preserving
+  the design: retain identity, structure and familiar patterns.
+- Neither mode permits unrelated changes.
 - Honor the requested positive round cap; default to two. Baseline is free.
   Count every attempted round, including rejections. Never reset the counter.
   For critique-only requests stop after diagnosis without edits.
@@ -84,9 +87,11 @@ Round | prediction | A/B verdict and independence | decision and reason
 Files changed | checks performed | unresolved risks
 ```
 
-Separate measured changes from reviewer impressions. Never present a rejected
-candidate's score as the delivered result.
+> [!IMPORTANT]
+> Separate measured changes from reviewer impressions. Never present a rejected
+> candidate's score as the delivered result.
 
 ## Changelog
 
 - 2026-12-12: Introduce bounded visual optimization with matched comparisons.
+- 2026-12-14: Default to Elevate unless refinement or preservation is requested.

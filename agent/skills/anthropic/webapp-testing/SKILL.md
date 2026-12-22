@@ -8,7 +8,8 @@ license: Complete terms in LICENSE.txt
 
 > Local adaptation (2026-10-23): run scripts with OpenCode V2 `shell`, inspect screenshots using image-capable `read` when available, and share real file paths. Resolve `scripts/` and `examples/` from this skill's directory, while using the application project as `workdir`. Playwright and its browser binaries must be installed locally; do not assume a hosted browser or sandbox. An exposed OpenCode browser integration is an alternative, not a prerequisite.
 
-To test local web applications, write native Python Playwright scripts.
+> [!TIP]
+> To test local web applications, write native Python Playwright scripts.
 
 **Helper Scripts Available**:
 - `scripts/with_server.py` - Manages server lifecycle (supports multiple servers)

@@ -5,4 +5,5 @@ description: Show specified model in an ASCII diagrams (use solid lines). Powerf
 
 Show specified model in an ASCII diagrams (use solid lines for boxes)
 
-Show UML flow if relevant for understanding how this model integrates with the system as a whole.
+> [!TIP]
+> Show UML flow if relevant for understanding how this model integrates with the system as a whole.

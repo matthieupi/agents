@@ -90,7 +90,8 @@ Visual expression: Grid-based precision, bold photography or stark graphics, dra
 
 ## DEDUCING THE SUBTLE REFERENCE
 
-**CRITICAL STEP**: Before creating the canvas, identify the subtle conceptual thread from the original request.
+> [!IMPORTANT]
+> **CRITICAL STEP**: Before creating the canvas, identify the subtle conceptual thread from the original request.
 
 **THE ESSENTIAL PRINCIPLE**:
 The topic is a **subtle, niche reference embedded within the art itself** - not always literal, always sophisticated. Someone familiar with the subject should feel it intuitively, while others simply experience a masterful abstract composition. The design philosophy provides the aesthetic language. The deduced topic provides the soul - the quiet conceptual DNA woven invisibly into form, color, and composition.

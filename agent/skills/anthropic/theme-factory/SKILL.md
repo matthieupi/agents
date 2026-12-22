@@ -7,6 +7,7 @@ license: Complete terms in LICENSE.txt
 
 # Theme Factory Skill
 
+> [!IMPORTANT]
 > Local adaptation (2026-10-23): read bundled resources with OpenCode V2 `read` and share real file paths. These artistic themes are optional; when organization branding is required, consult the local `brand-guidelines` skill instead of overriding it with a theme.
 
 This skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact.

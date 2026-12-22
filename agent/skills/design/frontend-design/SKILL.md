@@ -10,9 +10,10 @@ license: See LICENSE.txt
 
 # Frontend design
 
-Design for the person using the product. Make the most important relationship
-on the screen easy to see. Let the product supply the character; no particular
-palette, font, shape or layout is automatically distinctive or off limits.
+> [!IMPORTANT]
+> Design for the person using the product. Make the most important relationship
+> on the screen easy to see. Let the product supply the character; no particular
+> palette, font, shape or layout is automatically distinctive or off limits.
 
 ## Match the effort to the request
 

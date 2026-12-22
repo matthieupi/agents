@@ -67,8 +67,9 @@ Before spawning agents, analyze pending tasks for parallelization opportunities:
 - There's a logical order (e.g., install before configure)
 - Tasks share infrastructure resources that could conflict
 
-Group independent tasks into **parallel batches**. Run each batch concurrently,
-then wait for all to complete before starting the next batch.
+> [!IMPORTANT]
+> Group independent tasks into **parallel batches**. Run each batch concurrently,
+> then wait for all to complete before starting the next batch.
 </step>
 
 <step id="3" name="SPAWN AGENTS (PARALLEL)">

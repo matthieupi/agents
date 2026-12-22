@@ -46,7 +46,8 @@ Ralph Loop: Phase {phase_name} | {count} tasks remaining
 - task_id_2: task_name_2
 ...
 ```
-This list is for YOUR reference only. Do NOT pass it to the agent.
+> [!IMPORTANT]
+> This list is for YOUR reference only. Do NOT pass it to the agent.
 </step>
 
 <step id="2" name="SPAWN AGENT">

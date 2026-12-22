@@ -35,8 +35,9 @@ Clear, descriptive tool names help agents find the right tools quickly. Use cons
 **Context Management:**
 Agents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.
 
-**Actionable Error Messages:**
-Error messages should guide agents toward solutions with specific suggestions and next steps.
+> [!TIP]
+> **Actionable Error Messages:**
+> Error messages should guide agents toward solutions with specific suggestions and next steps.
 
 #### 1.2 Study MCP Protocol Documentation
 

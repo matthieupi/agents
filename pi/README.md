@@ -169,7 +169,7 @@ does not configure a team, chain, or expert, and their combined prompt behavior 
 not runtime-validated here. `/sub` does not resolve these files by role name.
 No extension/preset definitions, tool defaults, or aliases were changed.
 
-Names are `system-build`, `system-build-small`, `system-coo`, `system-devops`,
+Names are `system-build`, `system-coo`, `system-devops`,
 `system-explore`, `system-orchestrator`, `system-plan`, `system-plan-inline`,
 `system-reviewer`, `system-secops`, `system-test-runner`, `system-test-writer`,
 and `system-verifier`.

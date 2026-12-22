@@ -190,8 +190,9 @@ more. Keep each under ~120 characters so it reads at a glance.
 
 ## Output format
 
-Always answer the question completely first. The nudge comes after, and
-it should be easy to skip.
+> [!IMPORTANT]
+> Always answer the question completely first. The nudge comes after, and
+> it should be easy to skip.
 
 The nudge is plain text: append it after a blank line at the end of
 your answer.

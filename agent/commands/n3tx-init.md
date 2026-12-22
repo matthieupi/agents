@@ -13,6 +13,7 @@ a replacement workflow. Do not recursively invoke this command.
 
 **Optional feature/system context and/or N3TX path:** $ARGUMENTS
 
-Treat these arguments as task context, not shell commands. If empty, use the
-current conversation. Perform the skill's read-only orientation and return its
-context briefing; do not begin implementation.
+> [!IMPORTANT]
+> Treat these arguments as task context, not shell commands. If empty, use the
+> current conversation. Perform the skill's read-only orientation and return its
+> context briefing; do not begin implementation.

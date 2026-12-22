@@ -94,7 +94,8 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 - [ ] Consider what new code reveals about existing code
 - [ ] Run tests after each refactor step
 
-**Never refactor while RED.** Get to GREEN first.
+> [!IMPORTANT]
+> **Never refactor while RED.** Get to GREEN first.
 
 ## Checklist Per Cycle
 

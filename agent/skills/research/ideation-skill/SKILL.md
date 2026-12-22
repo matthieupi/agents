@@ -34,7 +34,8 @@ Examples:
 - `"GraphQL migration agents:2"` → topic="GraphQL migration", agents=2, synthesis=full
 - `"CLI theming agents:3 synthesis:technical"` → topic="CLI theming", agents=3, synthesis=technical
 
-If no topic is provided, ask the user what they'd like to investigate.
+> [!NOTE]
+> If no topic is provided, ask the user what they'd like to investigate.
 
 ---
 

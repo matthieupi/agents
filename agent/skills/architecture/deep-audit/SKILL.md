@@ -13,11 +13,12 @@ multi-resolution report that serves as the foundation for multiple downstream
 activities: bug hunting, feature development, integration planning, refactoring,
 and **strategic improvement**.
 
-Beyond diagnostics, you are expected to propose **concrete improvements**:
-simplifying mental models, tightening interfaces, improving composability,
-strengthening resilience, and making the system easier to extend. Every
-proposition must be grounded in evidence from the audit, not abstract best
-practices.
+> [!IMPORTANT]
+> Beyond diagnostics, you are expected to propose **concrete improvements**:
+> simplifying mental models, tightening interfaces, improving composability,
+> strengthening resilience, and making the system easier to extend. Every
+> proposition must be grounded in evidence from the audit, not abstract best
+> practices.
 
 **Raw arguments:** $ARGUMENTS
 

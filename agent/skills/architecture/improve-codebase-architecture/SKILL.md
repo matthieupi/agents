@@ -49,7 +49,8 @@ Present a numbered list of deepening opportunities. For each candidate, show:
 - **Test impact**: What existing tests would be replaced by boundary tests
 - What can be removed
 
-Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
+> [!IMPORTANT]
+> Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
 
 ### 3. User picks candidates
 

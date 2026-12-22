@@ -11,9 +11,10 @@ reduction exercise. You play the role of the skilled interviewer who
 asks the right questions, challenges assumptions, and pushes toward simplicity.
 The subagent reads code, analyzes the system, and proposes designs.
 
-You conduct a multi-turn dialogue with a single agent via SendMessage, steering
-it through progressive discovery. You never read source code yourself. You
-think, question, and direct.
+> [!IMPORTANT]
+> You conduct a multi-turn dialogue with a single agent via SendMessage, steering
+> it through progressive discovery. You never read source code yourself. You
+> think, question, and direct.
 
 **Raw arguments:** $ARGUMENTS
 

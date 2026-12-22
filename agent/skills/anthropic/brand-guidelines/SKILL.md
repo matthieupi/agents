@@ -55,10 +55,11 @@ should normally be quiet neutral controls.
 | Primary text | `#e5e2e1` |
 | Muted text | `#c4c7c7` |
 
-For light documents and print, use white or the project's existing light surface
-with charcoal text. Do not simply invert every token. Pale coral, cyan, and amber
-are not suitable small text on white; use the project's accessible foreground
-variants, a dark label on an accent fill, or a labeled neutral treatment.
+> [!WARNING]
+> For light documents and print, use white or the project's existing light surface
+> with charcoal text. Do not simply invert every token. Pale coral, cyan, and amber
+> are not suitable small text on white; use the project's accessible foreground
+> variants, a dark label on an accent fill, or a labeled neutral treatment.
 
 ### Contrast and implementation
 

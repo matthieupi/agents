@@ -38,7 +38,8 @@ materially affect the same work or could surprise the user.
 - **Flag danger early.** Surface likely secrets, generated artifacts, binaries,
   database files, and mixed-concern files prominently.
 
-If the working tree is clean, say so clearly and stop.
+> [!NOTE]
+> If the working tree is clean, say so clearly and stop.
 
 ---
 

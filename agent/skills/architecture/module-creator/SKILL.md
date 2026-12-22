@@ -129,10 +129,11 @@ contract or scope changes rather than approving them yourself.
 
 ### 6. Apply
 
-Make only the accepted in-scope changes and keep them separate from the
-original move and refactor. If none are accepted, leave the code as reviewed.
-Do not turn review feedback into a second rewrite or expand scope without
-approval.
+> [!IMPORTANT]
+> Make only the accepted in-scope changes and keep them separate from the
+> original move and refactor. If none are accepted, leave the code as reviewed.
+> Do not turn review feedback into a second rewrite or expand scope without
+> approval.
 
 ### 7. Test and validate the final result
 

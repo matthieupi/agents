@@ -9,9 +9,10 @@ description: >-
 
 # Deslop
 
-Make the normal path easy to read and the exceptional paths easy to justify.
-Question the need for the code before polishing how it is written. A shorter
-diff is useful; a shorter explanation of how the system works is better.
+> [!TIP]
+> Make the normal path easy to read and the exceptional paths easy to justify.
+> Question the need for the code before polishing how it is written. A shorter
+> diff is useful; a shorter explanation of how the system works is better.
 
 ## 1. Recover the contract
 

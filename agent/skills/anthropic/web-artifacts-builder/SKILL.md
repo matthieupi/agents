@@ -32,7 +32,8 @@ mkdir -p .project/web-artifacts
 bash "$SKILL_DIR/scripts/init-artifact.sh" .project/web-artifacts/my-app
 ```
 
-Use `.project/web-artifacts/my-app` as `workdir` for subsequent build commands. Choose a fresh name rather than overwriting an existing project.
+> [!WARNING]
+> Use `.project/web-artifacts/my-app` as `workdir` for subsequent build commands. Choose a fresh name rather than overwriting an existing project.
 
 This creates a fully configured project with:
 - ✅ React + TypeScript (via Vite)

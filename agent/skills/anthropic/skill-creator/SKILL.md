@@ -19,8 +19,9 @@ Adapted from Anthropic's skill-creator; retain `LICENSE.txt`. See
 - Description tuning: finish the skill first, then offer the separate trigger
   optimization workflow below. Get approval for model-call cost and concurrency.
 
-Explain technical terms according to the user's familiarity. Show reviewable
-changes rather than silently rewriting or installing an existing skill.
+> [!IMPORTANT]
+> Explain technical terms according to the user's familiarity. Show reviewable
+> changes rather than silently rewriting or installing an existing skill.
 
 Skills do not need a standing maintenance test suite. The evaluation tools below
 remain available for initial setup and explicit benchmarking requests; they are

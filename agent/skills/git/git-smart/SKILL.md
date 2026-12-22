@@ -173,7 +173,8 @@ Commit plan (N commits):
 Total: N commits, M files
 ```
 
-If `--dry-run` was passed, **STOP HERE**. Do not proceed to Phase 3.
+> [!WARNING]
+> If `--dry-run` was passed, **STOP HERE**. Do not proceed to Phase 3.
 
 ---
 

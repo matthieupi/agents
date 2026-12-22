@@ -10,8 +10,9 @@ description: >-
 
 # Minimum viable design
 
-Own the question: **what is the smallest design that meets this request?**
-This is a design workflow, not authorization to implement or change the scope.
+> [!IMPORTANT]
+> Own the question: **what is the smallest design that meets this request?**
+> This is a design workflow, not authorization to implement or change the scope.
 
 ## Inputs and boundaries
 
